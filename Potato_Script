@@ -1,0 +1,47 @@
+
+-- EXTREME TERRAIN POTATO SETTINGS
+if Terrain then
+    Terrain.Decoration = false
+
+    Terrain.WaterWaveSize = 0
+    Terrain.WaterWaveSpeed = 0
+    Terrain.WaterReflectance = 0
+    Terrain.WaterTransparency = 1
+end
+
+-- REMOVE GRASS AND TERRAIN DECORATION
+-- Terrain.Decoration = false removes Roblox's
+-- decorative grass and similar terrain details.
+
+-- SIMPLIFY VEGETATION MATERIALS
+local vegetationMaterials = {
+    Enum.Material.Grass,
+    Enum.Material.LeafyGrass
+}
+
+local function simplifyVegetation(obj)
+    -- Protect accessories
+    local parent = obj
+    while parent and parent ~= Workspace do
+        if parent:IsA("Accessory") then
+            return
+        end
+        parent = parent.Parent
+    end
+
+    if obj:IsA("BasePart") then
+        for _, material in ipairs(vegetationMaterials) do
+            if obj.Material == material then
+                obj.Material = Enum.Material.SmoothPlastic
+                obj.Reflectance = 0
+                obj.CastShadow = false
+            end
+        end
+    end
+end
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+    simplifyVegetation(obj)
+end
+
+Workspace.DescendantAdded:Connect(simplifyVegetation)
